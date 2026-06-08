@@ -9,8 +9,8 @@ generator client {
 // enough when changing adapters.
 // See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
 datasource db {
-  provider = "sqlite"
-  url      = "file:dev.sqlite"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Session {
@@ -31,4 +31,39 @@ model Session {
   emailVerified Boolean?  @default(false)
   refreshToken        String?
   refreshTokenExpires DateTime?
+}
+
+model VideoCarousel {
+  id              String      @id @default(uuid())
+  shop            String      @unique
+  heading         String      @default("Shop Our Videos")
+  headingColor    String      @default("#171717")
+  autoplay        Boolean     @default(true)
+  loop            Boolean     @default(true)
+  muted           Boolean     @default(true)
+  playIconColor   String      @default("#ffffff")
+  buttonText      String      @default("Add to Cart")
+  buttonColor     String      @default("#171717")
+  buttonTextColor String      @default("#ffffff")
+  videos          VideoItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model VideoItem {
+  id             String        @id @default(uuid())
+  carouselId     String
+  carousel       VideoCarousel @relation(fields: [carouselId], references: [id], onDelete: Cascade)
+  videoUrl       String
+  shopifyFileId  String?
+  coverImageUrl  String?
+  title          String
+  productId      String
+  productHandle  String
+  productTitle   String
+  productPrice   String
+  productImage   String
+  displayOrder   Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 }

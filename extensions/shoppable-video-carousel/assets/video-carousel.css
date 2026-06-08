@@ -1,0 +1,509 @@
+/* -------------------------------------------------------------
+   SHOPPABLE VIDEO CAROUSEL CSS
+------------------------------------------------------------- */
+
+.shoppable-video-carousel-wrapper {
+  margin: 32px 0;
+  padding: 0 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  position: relative;
+}
+
+.svc-heading {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* Outer wrapper for layout & navigation */
+.svc-carousel-outer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Scroll Container */
+.svc-carousel-container {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  scrollbar-width: none; /* Firefox */
+}
+
+.svc-carousel-container::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Carousel Track */
+.svc-carousel-track {
+  display: flex;
+  gap: 16px;
+  padding: 4px;
+}
+
+/* Video Thumbnail Card */
+.svc-item-card {
+  flex: 0 0 calc(20% - 13px); /* 5 items on desktop */
+  min-width: 180px;
+  aspect-ratio: 9/16;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+  background: #000;
+}
+
+@media (max-width: 1024px) {
+  .svc-item-card {
+    flex: 0 0 calc(33.33% - 11px); /* 3 items on tablet */
+  }
+}
+
+@media (max-width: 600px) {
+  .svc-item-card {
+    flex: 0 0 calc(50% - 8px); /* 2 items on mobile */
+    min-width: 150px;
+  }
+}
+
+.svc-item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.svc-card-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none; /* Click bubble up to card */
+}
+
+/* Play Overlay on Thumbnails */
+.svc-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.5));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+}
+
+.svc-card-play-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  align-self: flex-end;
+}
+
+.svc-card-play-btn svg {
+  margin-left: 2px;
+}
+
+.svc-card-info {
+  color: #fff;
+}
+
+.svc-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.svc-card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  backdrop-filter: blur(2px);
+}
+
+/* Nav Buttons */
+.svc-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e1e3e5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  color: #171717;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.svc-nav-btn:hover {
+  background: #f6f6f7;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.svc-nav-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.svc-nav-prev { left: -20px; }
+.svc-nav-next { right: -20px; }
+
+@media (max-width: 600px) {
+  .svc-nav-btn { display: none; } /* Use touch swipe on mobile */
+}
+
+/* Spinner Loader */
+.svc-loading-spinner-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 40px 0;
+}
+.svc-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e1e3e5;
+  border-top: 3px solid #171717;
+  border-radius: 50%;
+  animation: svc-spin 1s linear infinite;
+}
+
+@keyframes svc-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* -------------------------------------------------------------
+   MODAL DIALOG POPUP STYLE (GLASSMORPHISM)
+------------------------------------------------------------- */
+
+.svc-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+
+.svc-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.svc-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 760px;
+  height: 80%;
+  max-height: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  display: flex;
+  animation: svc-modal-in 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@keyframes svc-modal-in {
+  from { transform: scale(0.9) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.svc-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 32px;
+  cursor: pointer;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.svc-modal-close:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.svc-modal-body {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 700px) {
+  .svc-modal-content {
+    height: 90%;
+    max-height: none;
+    flex-direction: column;
+  }
+  .svc-modal-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+}
+
+/* Left side: Video Player Column */
+.svc-modal-video-col {
+  flex: 1.2;
+  background: #000;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+@media (max-width: 700px) {
+  .svc-modal-video-col {
+    flex: none;
+    height: 60%;
+    width: 100%;
+  }
+}
+
+.svc-modal-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* Overlay play indicator on click */
+.svc-video-play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 64px;
+  height: 64px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.svc-video-play-overlay.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Left-bottom video details overlay */
+.svc-video-title-overlay {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  pointer-events: none;
+  max-width: 80%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Mute Button inside video */
+.svc-mute-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.svc-mute-btn:hover {
+  background: rgba(0,0,0,0.7);
+}
+
+/* Right side: Product details card */
+.svc-modal-product-col {
+  flex: 1;
+  background: #ffffff;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .svc-modal-product-col {
+    flex: none;
+    height: 40%;
+    width: 100%;
+    padding: 16px;
+  }
+}
+
+.svc-product-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .svc-product-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.svc-prod-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #f6f6f7;
+}
+
+@media (max-width: 700px) {
+  .svc-prod-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+  }
+}
+
+.svc-prod-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.svc-prod-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #171717;
+  margin: 0;
+  line-height: 1.3;
+}
+
+@media (max-width: 700px) {
+  .svc-prod-title {
+    font-size: 15px;
+  }
+}
+
+.svc-prod-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #505050;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .svc-prod-price {
+    font-size: 13px;
+  }
+}
+
+.svc-add-to-cart-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svc-add-to-cart-btn:hover {
+  opacity: 0.9;
+}
+
+.svc-add-to-cart-btn:active {
+  transform: scale(0.98);
+}
+
+.svc-add-to-cart-btn.svc-added-success {
+  background-color: #108043 !important;
+  color: #ffffff !important;
+}
+
+.svc-add-to-cart-btn:disabled {
+  background-color: #e1e3e5 !important;
+  color: #8c9196 !important;
+  cursor: not-allowed;
+}
+
+.svc-view-details-link {
+  font-size: 13px;
+  color: #171717;
+  text-decoration: underline;
+  align-self: center;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .svc-view-details-link {
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+}

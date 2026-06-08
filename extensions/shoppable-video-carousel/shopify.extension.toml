@@ -1,0 +1,7 @@
+api_version = "2025-10"
+
+[[extensions]]
+name = "Shoppable Video Carousel"
+type = "theme"
+handle = "shoppable-video-carousel"
+uid = "48b781ee-a08e-9c4d-736b-75287b96dfac13fb7ff2"

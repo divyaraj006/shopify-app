@@ -1,0 +1,116 @@
+{{ 'video-carousel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'video-carousel.js' | asset_url }}" defer="defer"></script>
+
+<div 
+  class="shoppable-video-carousel-wrapper"
+  id="shoppable-video-carousel-{{ block.id }}"
+  data-block-id="{{ block.id }}"
+  data-shop="{{ shop.permanent_domain }}"
+>
+  <h2 class="svc-heading" style="color: {{ block.settings.heading_color | default: '#171717' }};">
+    {{ block.settings.heading | default: 'Shop Our Videos' }}
+  </h2>
+
+  <div class="svc-carousel-outer">
+    <button class="svc-nav-btn svc-nav-prev" id="svc-prev-{{ block.id }}" aria-label="Previous">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>
+    </button>
+    
+    <div class="svc-carousel-container" id="svc-container-{{ block.id }}">
+      <div class="svc-carousel-track" id="svc-track-{{ block.id }}">
+        <div class="svc-loading-spinner-wrapper">
+          <div class="svc-loading-spinner"></div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="svc-nav-btn svc-nav-next" id="svc-next-{{ block.id }}" aria-label="Next">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Fullscreen Video Detail Modal (Shared layout instantiated per block) -->
+<div class="svc-modal" id="svc-modal-{{ block.id }}" style="display: none;">
+  <div class="svc-modal-backdrop" id="svc-backdrop-{{ block.id }}"></div>
+  <div class="svc-modal-content">
+    <button class="svc-modal-close" id="svc-close-btn-{{ block.id }}" aria-label="Close modal">&times;</button>
+    
+    <div class="svc-modal-body">
+      <!-- Left side: Immersive Video Player -->
+      <div class="svc-modal-video-col">
+        <video id="svc-modal-video-{{ block.id }}" class="svc-modal-video" playsinline webkit-playsinline></video>
+        
+        <!-- Center play overlay -->
+        <div class="svc-video-play-overlay" id="svc-play-overlay-{{ block.id }}">
+          <svg class="svc-play-svg" viewBox="0 0 24 24" width="48" height="48">
+            <path d="M8 5v14l11-7z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <!-- Left-bottom video details (title) -->
+        <div class="svc-video-title-overlay" id="svc-video-title-overlay-{{ block.id }}">
+          Video Title
+        </div>
+
+        <!-- Mute/Audio toggle -->
+        <button class="svc-mute-btn" id="svc-mute-btn-{{ block.id }}" aria-label="Mute toggle">
+          <svg class="svc-mute-svg-on" viewBox="0 0 24 24" width="20" height="20">
+            <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+          <svg class="svc-mute-svg-off" viewBox="0 0 24 24" width="20" height="20" style="display:none;">
+            <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Right side: Tagged Product Info & Buy Now -->
+      <div class="svc-modal-product-col" id="svc-product-col-{{ block.id }}">
+        <div class="svc-product-card">
+          <img id="svc-prod-img-{{ block.id }}" src="" alt="" class="svc-prod-image" width="240" height="240" loading="lazy" />
+          <div class="svc-prod-details">
+            <h3 id="svc-prod-title-{{ block.id }}" class="svc-prod-title">Product Name</h3>
+            <p id="svc-prod-price-{{ block.id }}" class="svc-prod-price">$0.00</p>
+            
+            <form id="svc-add-to-cart-form-{{ block.id }}">
+              <input type="hidden" name="id" id="svc-variant-id-{{ block.id }}" value="" />
+              
+              <!-- Cart quantity (hidden by default, standard 1) -->
+              <input type="hidden" name="quantity" value="1" />
+              
+              <button 
+                type="submit" 
+                class="svc-add-to-cart-btn" 
+                id="svc-cart-btn-{{ block.id }}"
+              >
+                Add to Cart
+              </button>
+            </form>
+            <a id="svc-prod-link-{{ block.id }}" href="" class="svc-view-details-link" target="_blank">View full details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shoppable Video Carousel",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop Our Videos"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#171717"
+    }
+  ]
+}
+{% endschema %}
